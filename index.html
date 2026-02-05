@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Be My Valentine 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        background: linear-gradient(to bottom right, #ffd6e8, #fff0f5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: "Comic Sans MS", "Arial", sans-serif;
+        overflow: hidden;
+      }
+
+      .card {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        width: 90%;
+        max-width: 360px;
+        z-index: 2;
+      }
+
+      h1 {
+        color: #e6005c;
+        font-size: 22px;
+      }
+
+      p {
+        color: #444;
+        font-size: 16px;
+      }
+
+      button {
+        padding: 12px 26px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        margin: 10px;
+      }
+
+      #yesBtn {
+        background: #ff4081;
+        color: white;
+        box-shadow: 0 4px 10px rgba(255, 64, 129, 0.4);
+      }
+
+      #noBtn {
+        background: #ccc;
+        position: absolute;
+      }
+
+      .heart {
+        position: fixed;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        color: #ff4d88;
+        opacity: 0.7;
+        z-index: 1;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-110vh) scale(1.5);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Will you be my Valentine? 💖</h1>
+      <p>You make my days brighter and my heart happier 💕</p>
+      <button id="yesBtn" onclick="sayYes()">Yes 💕</button>
+      <button id="noBtn">No 😢</button>
+    </div>
+
+    <script>
+      const noBtn = document.getElementById("noBtn");
+
+      function moveNo() {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+
+      // Desktop
+      noBtn.addEventListener("mouseover", moveNo);
+
+      // Mobile
+      noBtn.addEventListener("touchstart", function (e) {
+        e.preventDefault();
+        moveNo();
+      });
+
+      function sayYes() {
+        document.body.innerHTML = `
+        <div style="text-align:center; padding:20px;">
+          <h1 style="color:#e6005c;">YAY!!! 💘</h1>
+          <h2>You just made my heart so happy 🥰</h2>
+          <p>Happy Valentine’s Day, my love ❤️</p>
+        </div>
+      `;
+      }
+
+      // Floating hearts
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }
+
+      setInterval(createHeart, 500);
+    </script>
+  </body>
+</html>
